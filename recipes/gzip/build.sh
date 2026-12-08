@@ -8,7 +8,8 @@ build_gzip() {
     local dest="${STAGING}/gzip"
     rm -rf "$dest" "${WORK}/gzip-${VERSION}"
 
-    download "${URL}" "${SOURCES}/gzip-${VERSION}.tar.xz"
+    download "${URL}" "${SOURCES}/gzip-${VERSION}.tar.xz" || return 1
+    verify_sha256 "${SOURCES}/gzip-${VERSION}.tar.xz" "${SHA256}" || return 1
     cd "$WORK" && tar xf "${SOURCES}/gzip-${VERSION}.tar.xz"
 
     # The upstream generator substitutes the build host shell into each
