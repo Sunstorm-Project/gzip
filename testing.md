@@ -13,3 +13,9 @@ echo 'compression test' > plain
 /opt/sst/bin/gzip -dc plain.gz > roundtrip
 cmp plain roundtrip
 ```
+
+## File replacement
+
+On the Solaris 7 baseline, invoking `gzip` on a named file without
+`-c` stops with `Operation not supported` while creating the output.
+The stream-based round-trip above passes.
