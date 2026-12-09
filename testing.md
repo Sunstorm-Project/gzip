@@ -17,5 +17,7 @@ cmp plain roundtrip
 ## File replacement
 
 On the Solaris 7 baseline, invoking `gzip` on a named file without
-`-c` stops with `Operation not supported` while creating the output.
-The stream-based round-trip above passes.
+`-c` reports `Operation not supported` when setting the output
+timestamps. In the test, gzip wrote the compressed file and removed
+the input despite reporting an error. Use the stream-based commands
+above to keep the input file.
